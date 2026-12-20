@@ -3,4 +3,4 @@
 #include <limits.h>
 #include <dirent.h>
 
-void lsCommand();
+void listDirectory();

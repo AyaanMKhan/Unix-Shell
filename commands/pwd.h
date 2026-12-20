@@ -1,4 +1,4 @@
 #include <stdio.h>
 #include <dirent.h>
 
-void pwdCommand();
+char *pwdCommand();

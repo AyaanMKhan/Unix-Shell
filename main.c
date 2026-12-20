@@ -5,22 +5,53 @@
 #include <unistd.h>
 #include "commands/ls.h"
 #include "commands/pwd.h"
+#include "commands/cd.h"
 
 
-int main(){
+int main(int argc, char *argv[]){
+
+    printf("%d\n", argc);
+    for(int i = 0; i < argc; i++){
+        printf("%s\n", argv[i]);
+    }
+
     char cmdInput[MAX_INPUT] = "";
+
     while(1){
         
-        fgets(cmdInput, sizeof(cmdInput), stdin);
+        if(fgets(cmdInput, sizeof(cmdInput), stdin) == NULL){
+            printf("\n");
+            break;
+        }
+
         cmdInput[strcspn(cmdInput, "\n")] = '\0';
+        char *token = strtok(cmdInput, " ");
+        
+        printf("Command: %s\n", cmdInput);
+
+
+        if(sizeof(cmdInput) > MAX_INPUT){
+            printf("Command size too large");
+            exit(1);
+        }
 
         if(strcmp(cmdInput, "exit") == 0){
             printf("Program exiting\n");
             break;
         } else if(strcmp(cmdInput, "ls") == 0){
-            lsCommand();
+            listDirectory();
         } else if(strcmp(cmdInput, "pwd") == 0){
-            pwdCommand();
+            char *pwd = pwdCommand();
+            if(pwd){
+                printf("%s\n", pwd);
+                free(pwd);
+            }
+        } else if(strcmp(cmdInput, "cd") == 0){
+            token = strtok(NULL, " ");
+            changeDirectory(token);
+        }
+        else{
+            printf("Command is not understood\n");
         }
     }
 
