@@ -3,6 +3,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include "commands/ls.h"
 
 
 int main(){
@@ -15,6 +16,8 @@ int main(){
         if(strcmp(cmdInput, "exit") == 0){
             printf("Program exiting\n");
             break;
+        } else if(strcmp(cmdInput, "ls") == 0){
+            lsCommand();
         }
     }
 
