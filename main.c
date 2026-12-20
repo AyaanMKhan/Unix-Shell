@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include "commands/ls.h"
+#include "commands/pwd.h"
 
 
 int main(){
@@ -18,6 +19,8 @@ int main(){
             break;
         } else if(strcmp(cmdInput, "ls") == 0){
             lsCommand();
+        } else if(strcmp(cmdInput, "pwd") == 0){
+            pwdCommand();
         }
     }
 
