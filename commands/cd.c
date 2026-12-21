@@ -13,18 +13,33 @@ void changeDirectory(char *token){
     printf("token: %s\n", token);
 
     char *pwd = pwdCommand();
-    printf("%s\n", pwd);
+    printf("pwd: %s\n", pwd);
 
     if(strcmp(token, "..") == 0){
         if(chdir("..") == 0){
             if(getcwd(pwd, PATH_MAX) != NULL){
-                printf("%s\n", pwd);
+                printf("dir: %s\n", pwd);
             } else {
                 perror("NULL PWD");
             }
         }
+    } else {
+
+        char new_token[PATH_MAX];
+        snprintf(new_token, sizeof(new_token), "%s/", token);
         
+        if(chdir(token) == 0 || chdir(new_token) == 0) {
+            if(getcwd(pwd, PATH_MAX) != NULL){
+                printf("dir: %s\n", pwd);
+            } else {
+                perror("NULL PWD");
+            }
+        } else {
+            perror("Error cd()");
+        }
     }
+
+    
 
     free(pwd);
 }
