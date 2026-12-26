@@ -10,7 +10,12 @@
 
 void changeDirectory(char *token){
     token = strtok(token, " ");
-    printf("token: %s\n", token);
+    
+    if(token == NULL){
+        chdir(getenv("HOME"));
+        printf("%s", pwdCommand());
+        exit(1);
+    }
 
     char *pwd = pwdCommand();
     printf("pwd: %s\n", pwd);
@@ -40,6 +45,6 @@ void changeDirectory(char *token){
     }
 
     
-
+    free(token);
     free(pwd);
 }

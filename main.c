@@ -49,8 +49,10 @@ int main(int argc, char *argv[]){
         } else if(strcmp(cmdInput, "cd") == 0){
             token = strtok(NULL, " ");
             changeDirectory(token);
-        }
-        else{
+        } else if(strcmp(cmdInput, "") == 0 || strcmp(cmdInput, " ") == 0){
+            perror("Command is empty");
+            exit(0);
+        } else{
             printf("Command is not understood\n");
         }
     }
