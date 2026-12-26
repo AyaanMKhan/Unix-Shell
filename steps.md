@@ -8,7 +8,7 @@
 - [x] Basic `cd`
 
 ## 1. Fix first
-- [ ] `cd` with no argument goes to `$HOME` (currently crashes)
+- [x] `cd` with no argument goes to `$HOME` (currently crashes)
 - [ ] Empty line shows the prompt again instead of an error
 - [ ] `ls` returns early if `opendir` fails
 - [ ] Detect input that is too long by checking for a missing `\n` (the `sizeof` check is never true)

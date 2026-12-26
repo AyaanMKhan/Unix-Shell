@@ -20,8 +20,12 @@ int main(int argc, char *argv[]){
     while(1){
         
         if(fgets(cmdInput, sizeof(cmdInput), stdin) == NULL){
-            printf("\n");
-            break;
+            clearerr(stdin);
+            continue;
+        }
+
+        if(cmdInput[0] == '\n'){
+            continue;
         }
 
         cmdInput[strcspn(cmdInput, "\n")] = '\0';

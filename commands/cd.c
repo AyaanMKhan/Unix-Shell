@@ -45,6 +45,6 @@ void changeDirectory(char *token){
     }
 
     
-    free(token);
+    
     free(pwd);
 }
