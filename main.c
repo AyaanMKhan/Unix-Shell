@@ -30,9 +30,7 @@ int main(int argc, char *argv[]){
 
         cmdInput[strcspn(cmdInput, "\n")] = '\0';
         char *token = strtok(cmdInput, " ");
-        
-        printf("Command: %s\n", cmdInput);
-
+        char *prevToken = getenv("HOME");
 
         if(sizeof(cmdInput) > MAX_INPUT){
             printf("Command size too large");

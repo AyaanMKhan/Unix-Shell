@@ -16,6 +16,6 @@ void listDirectory(){
     while ((de = readdir(dr)) != NULL)
             printf("%s\n", de->d_name);
 
-    closedir(dr);    
+    closedir(dr);
 
 }

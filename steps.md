@@ -9,10 +9,10 @@
 
 ## 1. Fix first
 - [x] `cd` with no argument goes to `$HOME` (currently crashes)
-- [ ] Empty line shows the prompt again instead of an error
-- [ ] `ls` returns early if `opendir` fails
-- [ ] Detect input that is too long by checking for a missing `\n` (the `sizeof` check is never true)
-- [ ] Remove debug prints (`token:`, `Command:`, `argc`)
+- [x] Empty line shows the prompt again instead of an error
+- [x] `ls` returns early if `opendir` fails
+- [] Detect input that is too long by checking for a missing `\n` (the `sizeof` check is never true)
+- [x] Remove debug prints (`token:`, `Command:`, `argc`)
 
 ## 2. Core shell
 - [ ] Print a prompt, such as `myshell:/current/dir$ `
